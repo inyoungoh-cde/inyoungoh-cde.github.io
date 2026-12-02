@@ -169,6 +169,7 @@
   const pubRoot = document.getElementById("pub-sections");
   if (pubRoot) {
     const bydate = function (a, b) { return b.date.localeCompare(a.date); };
+    const byPublicationYear = function (a, b) { return b.year - a.year || bydate(a, b); };
     const groups = [
       { key: "international", title: "International", compact: false },
       { key: "inprep", title: "In Preparation", compact: false },
@@ -176,7 +177,7 @@
       { key: "patent", title: "Patents", compact: true },
     ];
     pubRoot.innerHTML = groups.map(function (g) {
-      const items = PUBS.filter(function (p) { return p.category === g.key; }).sort(bydate);
+      const items = PUBS.filter(function (p) { return p.category === g.key; }).sort(g.key === "international" ? byPublicationYear : bydate);
       if (!items.length) return "";
       return '<div class="pub-group" data-group="' + g.key + '">' +
         '<h2 class="pub-section-title">' + g.title +

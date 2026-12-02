@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    - SITE  : global settings (last-updated date, optional links)
    - NEWS  : news items, newest first
-   - PUBS  : every publication. Newest date first within a category.
+   - PUBS  : every publication. International: newest venue year, then date; other categories: newest date first.
    See README.md for step-by-step instructions (in Korean).
    ============================================================ */
 
@@ -20,17 +20,15 @@ const SITE = {
 };
 
 /* Third-person bio for invited talks / committee use (copy button on the site). */
-const BIO = "Inyoung Oh is a postdoctoral fellow in the Center for AI Research at the Korea Institute of Science and Technology (KIST). Oh received a Ph.D. in Mechanical and Robotics Engineering from GIST in 2026, advised by Prof. Kwang Hee Ko. Oh’s research investigates geometric relationships in visual observations and how they can be used in perception, from local surface structure in point clouds (including SFD-Net, ECCV 2026) to spatial estimation from RGB images and reconstructed 3D scenes.";
+const BIO = "Inyoung Oh is a postdoctoral fellow in the Center for AI at the Korea Institute of Science and Technology (KIST). Oh received a Ph.D. in Mechanical and Robotics Engineering from GIST in 2026, advised by Prof. Kwang Hee Ko. Oh’s research investigates geometric relationships in visual observations and how they can be used in perception, from local surface structure in point clouds (including SFD-Net, ECCV 2026) to spatial estimation from RGB images and reconstructed 3D scenes.";
 
 const NEWS = [
-  { date: "2026-12-02", html: 'Publication update: <a href="publications.html#panopolis-review">PanOpolis</a> has been accepted to <em>WACV 2027</em>.' },
-  { date: "2026-12-02", html: 'Our <a href="publications.html#bmvc2026">low-light re-identification paper</a> is available in the <em>BMVC 2026</em> proceedings.' },
-  { date: "2026-12-02", html: '<a href="publications.html#sfdnet2026">SFD-Net</a> (ECCV 2026, pp. 484–502) and our <a href="publications.html#ijig2026">multi-scale normal estimation paper</a> (IJIG, article 2850041) now have published citations.' },
+  { date: "2026-11-10", html: 'Our paper <a href="publications.html#panopolis-review">PanOpolis</a> has been accepted to <em>WACV 2027</em>.' },
   { date: "2026-09-01", html: 'Announced my <a href="publications.html#sfdnet2026">SFD-Net</a> presentation at <em>ECCV 2026</em> in Malmö, scheduled for September 10 (<a href="https://eccv.ecva.net/virtual/2026/poster/5657" target="_blank" rel="noopener">session page</a>).' },
   { date: "2026-08-08", html: 'Our paper on <a href="publications.html#bmvc2026">lighting-aware augmentation for low-light re-identification</a> has been accepted to <em>BMVC 2026</em>.' },
   { date: "2026-06-18", html: 'Our paper <strong>SFD-Net</strong> has been accepted to <em>ECCV 2026</em>. <a href="https://inyoungoh-cde.github.io/SFD-Net/" target="_blank" rel="noopener">Project page</a> · <a href="publications.html#sfdnet2026">details</a>.' },
   { date: "2026-05-19", html: 'Our paper on <a href="publications.html#ijig2026">attention-guided multi-scale normal estimation</a> has been accepted to the <em>International Journal of Image and Graphics</em>.' },
-  { date: "2026-02-01", html: 'Started as a Postdoctoral Fellow in the Center for Artificial Intelligence at KIST, working on geometric computer vision and spatial estimation from RGB observations.' },
+  { date: "2026-02-01", html: 'Started as a Postdoctoral Fellow in the Center for AI at KIST, working on geometric computer vision and spatial estimation from RGB observations.' },
   { date: "2025-11-06", html: 'Our paper on an <a href="publications.html#cii2026">MR remote-collaboration framework</a> has been accepted to <em>Computers in Industry</em>. Featured on the <a href="https://www.gist.ac.kr/kr/html/sub07/070102.html?mode=V&no=219806" target="_blank" rel="noopener">GIST website</a>, the <a href="https://blog.naver.com/bestgista/224105644900" target="_blank" rel="noopener">GIST blog</a>, and <a href="https://science.ytn.co.kr/program/view.php?mcd=0082&key=202512051106248007" target="_blank" rel="noopener">YTN Science</a>. <a href="https://github.com/inyoungoh-cde/mr-remote-collaboration" target="_blank" rel="noopener">Code</a>.' },
   { date: "2024-11-26", html: "Successfully defended my doctoral dissertation (degree conferred February 2026)." },
   { date: "2023-11-09", html: 'Our paper on <a href="publications.html#jcde2023">normal-guided LiDAR semantic segmentation</a> has been accepted to the <em>Journal of Computational Design and Engineering</em>.' },
@@ -51,7 +49,7 @@ const THEMES = {
 
 /* ------------------------------------------------------------
    PUBS — category: "international" | "inprep" | "domestic" | "patent"
-   Within each category, keep newest `date` first.
+   International: venue year descending, then date descending. Other categories: date descending.
    Write my name exactly as "Inyoung Oh" — it is highlighted automatically.
    ------------------------------------------------------------ */
 const PUBS = [
@@ -61,7 +59,7 @@ const PUBS = [
     category: "international",
     theme: "image3d",
     selected: false,
-    date: "2026-12-02", // date of site update, not acceptance date
+    date: "2026-11-10", // acceptance notification
     year: 2027,
     title: "PanOpolis: City-Scale Panorama-to-Panorama Place Recognition with Orientation for Free",
     authors: "Donghyeok Min, Toan Manh Bui, Inyoung Oh, Junghyun Cho",
@@ -72,11 +70,27 @@ const PUBS = [
     ],
   },
   {
+    id: "bmvc2026",
+    category: "international",
+    theme: "image3d",
+    selected: false,
+    date: "2026-11-23", // conference start (23–26 Nov); exact presentation day not specified
+    year: 2026,
+    title: "Lighting-Aware Diffusion-based Data Augmentation for Robust Low-Light Re-Identification",
+    authors: "Toan Manh Bui, Donghyeok Min, Inyoung Oh, Junghyun Cho",
+    venue: "British Machine Vision Conference (BMVC)",
+    badges: [],
+    thumb: "assets/img/pub-bmvc.webp",
+    links: [
+      { label: "Paper", url: "https://www.bmva.org/bmvc/2026/proceedings/papers/paper_01074.html" },
+    ],
+  },
+  {
     id: "sfdnet2026",
     category: "international",
     theme: "gdl",
     selected: true,
-    date: "2026-09-09",
+    date: "2026-09-10", // conference presentation date
     year: 2026,
     title: "SFD-Net: Sharp Feature Detection Network Based on Local Geometric Features",
     authors: "Inyoung Oh, Kwang Hee Ko",
@@ -99,22 +113,6 @@ const PUBS = [
   year={2026},
   organization={Springer}
 }`,
-  },
-  {
-    id: "bmvc2026",
-    category: "international",
-    theme: "image3d",
-    selected: false,
-    date: "2026-08-08",
-    year: 2026,
-    title: "Lighting-Aware Diffusion-based Data Augmentation for Robust Low-Light Re-Identification",
-    authors: "Toan Manh Bui, Donghyeok Min, Inyoung Oh, Junghyun Cho",
-    venue: "British Machine Vision Conference (BMVC)",
-    badges: [],
-    thumb: "assets/img/pub-bmvc.webp",
-    links: [
-      { label: "Paper", url: "https://www.bmva.org/bmvc/2026/proceedings/papers/paper_01074.html" },
-    ],
   },
 
   {

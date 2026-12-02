@@ -31,14 +31,14 @@ assets/
 - `category` : `"international"` / `"inprep"` / `"domestic"` / `"patent"`
 - `theme` : `"geometry"` / `"gdl"` / `"image3d"` (필터 칩 분류)
 - `selected: true` : 홈의 Selected Publications에 노출 (4개 내외 유지 권장)
-- `date` : `"YYYY-MM-DD"` — 정렬 기준. 채택일을 모르면 사이트 갱신일을 사용하고 주석으로 표시
+- `date` : `"YYYY-MM-DD"` — 실제 발표/출판일(채택만 된 논문은 채택일). 정확한 발표일을 모르면 확인된 학회 시작일을 주석과 함께 사용. International은 학회/출판 연도(`year`) 내림차순, 같은 연도에서는 `date` 내림차순으로 자동 정렬됩니다. 사이트 갱신일은 정렬에 사용하지 않습니다.
 - `authors` : 이름은 정확히 `Inyoung Oh`로 쓰면 자동으로 강조 표시됩니다
 - `badges` : `{ kind: "award", text: "🏆 Best Poster Award" }` 또는 `{ kind: "status", text: "accepted" }`
 - `thumb` : 썸네일 경로 (없으면 필드 자체를 생략)
 - `abstract`, `bibtex`, `links` : 있으면 버튼이 자동 생성, 없으면 생략
 
 ### 2. 뉴스 추가하기
-`data.js`의 `NEWS` 배열 맨 위에 한 줄 추가:
+`data.js`의 `NEWS` 배열에 실제 사건 날짜 기준 최신순으로 추가 (단순 서지정보 갱신은 별도 뉴스로 추가하지 않음):
 ```js
 { date: "2026-08-01", html: '문장. <a href="...">링크</a> 가능.' },
 ```
@@ -48,9 +48,7 @@ assets/
 (GitHub 웹: 해당 폴더에서 "Add file → Upload files"로 같은 이름 업로드 = 덮어쓰기)
 
 ### 4. Research Statement 공개하기 (준비되면)
-PDF를 `assets/pdf/`에 넣고, `data.js`에서
-`researchStatement: null` → `researchStatement: "assets/pdf/파일명.pdf"`
-로 바꾸면 홈 상단에 버튼이 자동으로 나타납니다.
+현재 RS는 비공개이며 홈의 버튼 마크업도 제거했습니다. 추후 공개할 경우에만 PDF를 `assets/pdf/`에 넣고, `data.js`의 `researchStatement`에 경로를 지정한 뒤 `index.html`의 `.hero-links` 안에 `<a data-rs-link hidden href="#" target="_blank" rel="noopener">Research Statement</a>`를 추가하세요.
 
 ### 5. 수정 날짜 갱신
 내용을 고쳤으면 `data.js` 맨 위 `SITE.updated`의 날짜를 바꿔주세요 (푸터에 표시됨).

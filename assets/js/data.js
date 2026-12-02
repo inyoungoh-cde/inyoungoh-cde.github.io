@@ -8,7 +8,7 @@
    ============================================================ */
 
 const SITE = {
-  updated: "2026-09-01",            // shown in the footer — bump when you edit
+  updated: "2026-12-02",            // shown in the footer — bump when you edit
   cv: "assets/pdf/Inyoung_Oh_CV.pdf",
   researchStatement: null,          // set to "assets/pdf/Inyoung_Oh_Research_Summary.pdf" when ready to publish
   scholar: "https://scholar.google.co.kr/citations?hl=en&user=e3h5YtAAAAAJ&view_op=list_works&sortby=pubdate",
@@ -20,21 +20,17 @@ const SITE = {
 };
 
 /* Third-person bio for invited talks / committee use (copy button on the site). */
-const BIO =
-  "Inyoung Oh is a postdoctoral fellow in the Center for Artificial Intelligence at the " +
-  "Korea Institute of Science and Technology (KIST). Oh received a Ph.D. in Mechanical " +
-  "and Robotics Engineering from the Gwangju Institute of Science and Technology (GIST) " +
-  "in 2026, advised by Prof. Kwang Hee Ko. Oh's research fuses explicit geometry — " +
-  "surface normals, sharp features, and ground planes — with learned and semantic models " +
-  "so that recovered 3D becomes metric, consistent, and structured, spanning point-cloud " +
-  "analysis (including SFD-Net, ECCV 2026) and metric 3D from monocular video.";
+const BIO = "Inyoung Oh is a postdoctoral fellow in the Center for AI Research at the Korea Institute of Science and Technology (KIST). Oh received a Ph.D. in Mechanical and Robotics Engineering from GIST in 2026, advised by Prof. Kwang Hee Ko. Oh’s research investigates geometric relationships in visual observations and how they can be used in perception, from local surface structure in point clouds (including SFD-Net, ECCV 2026) to spatial estimation from RGB images and reconstructed 3D scenes.";
 
 const NEWS = [
-  { date: "2026-09-01", html: 'I\'ll be presenting <a href="publications.html#sfdnet2026">SFD-Net</a> at <em>ECCV 2026</em> in Malmö — Thursday 10 September, 10:30–12:30, ExHall poster #73 (<a href="https://eccv.ecva.net/virtual/2026/poster/5657" target="_blank" rel="noopener">session page</a>).' },
+  { date: "2026-12-02", html: 'Publication update: <a href="publications.html#panopolis-review">PanOpolis</a> has been accepted to <em>WACV 2027</em>.' },
+  { date: "2026-12-02", html: 'Our <a href="publications.html#bmvc2026">low-light re-identification paper</a> is available in the <em>BMVC 2026</em> proceedings.' },
+  { date: "2026-12-02", html: '<a href="publications.html#sfdnet2026">SFD-Net</a> (ECCV 2026, pp. 484–502) and our <a href="publications.html#ijig2026">multi-scale normal estimation paper</a> (IJIG, article 2850041) now have published citations.' },
+  { date: "2026-09-01", html: 'Announced my <a href="publications.html#sfdnet2026">SFD-Net</a> presentation at <em>ECCV 2026</em> in Malmö, scheduled for September 10 (<a href="https://eccv.ecva.net/virtual/2026/poster/5657" target="_blank" rel="noopener">session page</a>).' },
   { date: "2026-08-08", html: 'Our paper on <a href="publications.html#bmvc2026">lighting-aware augmentation for low-light re-identification</a> has been accepted to <em>BMVC 2026</em>.' },
   { date: "2026-06-18", html: 'Our paper <strong>SFD-Net</strong> has been accepted to <em>ECCV 2026</em>. <a href="https://inyoungoh-cde.github.io/SFD-Net/" target="_blank" rel="noopener">Project page</a> · <a href="publications.html#sfdnet2026">details</a>.' },
   { date: "2026-05-19", html: 'Our paper on <a href="publications.html#ijig2026">attention-guided multi-scale normal estimation</a> has been accepted to the <em>International Journal of Image and Graphics</em>.' },
-  { date: "2026-02-01", html: 'Started as a Postdoctoral Fellow in the Center for Artificial Intelligence at KIST, working on metric 3D from monocular video.' },
+  { date: "2026-02-01", html: 'Started as a Postdoctoral Fellow in the Center for Artificial Intelligence at KIST, working on geometric computer vision and spatial estimation from RGB observations.' },
   { date: "2025-11-06", html: 'Our paper on an <a href="publications.html#cii2026">MR remote-collaboration framework</a> has been accepted to <em>Computers in Industry</em>. Featured on the <a href="https://www.gist.ac.kr/kr/html/sub07/070102.html?mode=V&no=219806" target="_blank" rel="noopener">GIST website</a>, the <a href="https://blog.naver.com/bestgista/224105644900" target="_blank" rel="noopener">GIST blog</a>, and <a href="https://science.ytn.co.kr/program/view.php?mcd=0082&key=202512051106248007" target="_blank" rel="noopener">YTN Science</a>. <a href="https://github.com/inyoungoh-cde/mr-remote-collaboration" target="_blank" rel="noopener">Code</a>.' },
   { date: "2024-11-26", html: "Successfully defended my doctoral dissertation (degree conferred February 2026)." },
   { date: "2023-11-09", html: 'Our paper on <a href="publications.html#jcde2023">normal-guided LiDAR semantic segmentation</a> has been accepted to the <em>Journal of Computational Design and Engineering</em>.' },
@@ -48,9 +44,9 @@ const NEWS = [
    Themes (used by the filter chips on the publications page).
    ------------------------------------------------------------ */
 const THEMES = {
-  geometry: "Prior-Free 3D Structure",
-  gdl: "Geometric Deep Learning",
-  image3d: "Image-Grounded Metric 3D",
+  geometry: "3D Geometry & Structure",
+  gdl: "Geometric Learning",
+  image3d: "Image-Based Perception",
 };
 
 /* ------------------------------------------------------------
@@ -61,29 +57,47 @@ const THEMES = {
 const PUBS = [
   /* ================= International ================= */
   {
+    id: "panopolis-review", // stable legacy anchor; now accepted
+    category: "international",
+    theme: "image3d",
+    selected: false,
+    date: "2026-12-02", // date of site update, not acceptance date
+    year: 2027,
+    title: "PanOpolis: City-Scale Panorama-to-Panorama Place Recognition with Orientation for Free",
+    authors: "Donghyeok Min, Toan Manh Bui, Inyoung Oh, Junghyun Cho",
+    venue: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+    badges: [{ kind: "status", text: "accepted" }],
+    links: [
+      { label: "Accepted papers", url: "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers" },
+    ],
+  },
+  {
     id: "sfdnet2026",
     category: "international",
     theme: "gdl",
     selected: true,
-    date: "2026-06-18",
+    date: "2026-09-09",
     year: 2026,
     title: "SFD-Net: Sharp Feature Detection Network Based on Local Geometric Features",
     authors: "Inyoung Oh, Kwang Hee Ko",
-    venue: "European Conference on Computer Vision (ECCV)",
-    badges: [{ kind: "status", text: "ECCV 2026 · accepted" }],
+    venue: "European Conference on Computer Vision (ECCV), pp. 484–502",
+    badges: [],
     thumb: "assets/img/pub-sfdnet.webp",
     abstract:
-      "Reliable detection of sharp features in point clouds — loci where the surface-normal field is discontinuous — remains challenging under increased local density variation and noise. SFD-Net couples a compact multi-scale Local Geometric Descriptor (LGD) with an enhanced PointNet++ backbone. LGD aggregates second-moment statistics of surface normal differences at three nested neighborhood scales, yielding rigid-motion- and scale-invariant cues that remain stable under joint noise and spacing variability. On the ABC benchmark, SFD-Net achieves state-of-the-art F1-score and competitive false positive rate across four noise conditions under a consistent evaluation setup. LGD further improves competitive detectors in a plug-and-play manner without architectural changes, and transfer to S3DIS confirms generalization to real scans.",
+      "Reliable detection of sharp features in point clouds — loci where the surface-normal field is discontinuous — remains challenging under increased local density variation and noise. SFD-Net couples a compact multi-scale Local Geometric Descriptor (LGD) with an enhanced PointNet++ backbone. LGD aggregates second-moment statistics of surface normal differences at three nested neighborhood scales, yielding rigid-motion- and scale-invariant cues that remain stable under joint noise and spacing variability. On the ABC benchmark, SFD-Net achieves state-of-the-art F1-score and competitive false positive rate across four noise conditions under a consistent evaluation setup. LGD further improves competitive detectors in a plug-and-play manner without architectural changes, and the full SFD-Net model transfers to S3DIS indoor scans without retraining.",
     links: [
+      { label: "Paper", url: "https://doi.org/10.1007/978-3-032-37026-6_27" },
       { label: "Code", url: "https://github.com/inyoungoh-cde/SFD-Net" },
       { label: "Project page", url: "https://inyoungoh-cde.github.io/SFD-Net/" },
     ],
     bibtex:
-`@inproceedings{oh2026sfdnet,
-  title     = {SFD-Net: Sharp Feature Detection Network Based on Local Geometric Features},
-  author    = {Oh, Inyoung and Ko, Kwang Hee},
-  booktitle = {European Conference on Computer Vision (ECCV)},
-  year      = {2026}
+`@inproceedings{oh2026sfd,
+  title={SFD-Net: Sharp Feature Detection Network Based on Local Geometric Features},
+  author={Oh, Inyoung and Ko, Kwang Hee},
+  booktitle={European Conference on Computer Vision},
+  pages={484--502},
+  year={2026},
+  organization={Springer}
 }`,
   },
   {
@@ -96,41 +110,46 @@ const PUBS = [
     title: "Lighting-Aware Diffusion-based Data Augmentation for Robust Low-Light Re-Identification",
     authors: "Toan Manh Bui, Donghyeok Min, Inyoung Oh, Junghyun Cho",
     venue: "British Machine Vision Conference (BMVC)",
-    badges: [{ kind: "status", text: "BMVC 2026 · accepted" }],
+    badges: [],
     thumb: "assets/img/pub-bmvc.webp",
+    links: [
+      { label: "Paper", url: "https://www.bmva.org/bmvc/2026/proceedings/papers/paper_01074.html" },
+    ],
   },
 
   {
     id: "ijig2026",
     category: "international",
     theme: "gdl",
-    selected: false,
+    selected: true,
     date: "2026-05-19",
     year: 2026,
     title: "Attention-Guided Multi-Scale Point Cloud Normal Estimation with Noise-Aware Training",
     authors: "Inyoung Oh, Jinho Song, Minsung Kim, Dongho Yun, Kwang Hee Ko",
-    venue: "International Journal of Image and Graphics",
-    badges: [{ kind: "status", text: "accepted" }],
+    venue: "International Journal of Image and Graphics, article 2850041",
+    badges: [],
     thumb: "assets/img/pub-ijig.webp",
     abstract:
       "An attention-guided multi-scale framework for surface normal estimation on point clouds. Multi-scale neighborhood features are adaptively fused via attention, and normals are predicted directly rather than reconstructed through surface fitting. To reduce the impact of measurement noise, training targets for corrupted patches are replaced with the nearest noise-free ground-truth normals identified by Chamfer-distance association, and two lightweight geometric regularizers — coplanarity-guided weighting and Z-axis alignment — yield a balanced training objective without added model complexity. The method reaches the lowest noise-free RMSE on the PCPNet primitive subset, stays robust under density variation, and transfers to large-scale indoor scans with minimal degradation, at a moderate parameter count and runtime suitable for commodity hardware.",
     links: [
+      { label: "Paper", url: "https://doi.org/10.1142/S0219467828500416" },
       { label: "Code", url: "https://github.com/inyoungoh-cde/DeepLearningNormalEstimation" },
     ],
     bibtex:
 `@article{oh2026attention,
-  title   = {Attention-Guided Multi-Scale Point Cloud Normal Estimation with Noise-Aware Training},
-  author  = {Oh, Inyoung and Song, Jinho and Kim, Minsung and Yun, Dongho and Ko, Kwang Hee},
-  journal = {International Journal of Image and Graphics},
-  year    = {2026},
-  note    = {Accepted}
+  title={Attention-Guided Multi-Scale Point Cloud Normal Estimation with Noise-Aware Training},
+  author={Oh, Inyoung and Song, Jinho and Kim, Minsung and Yun, Dongho and Ko, Kwang Hee},
+  journal={International Journal of Image and Graphics},
+  pages={2850041},
+  year={2026},
+  publisher={World Scientific}
 }`,
   },
   {
     id: "cii2026",
     category: "international",
     theme: "image3d",
-    selected: true,
+    selected: false,
     date: "2026-01-01",
     year: 2026,
     title: "A Mixed Reality-based Remote Collaboration Framework Using Improved Pose Estimation",
@@ -168,7 +187,7 @@ const PUBS = [
     badges: [],
     thumb: "assets/img/pub-jcde.webp",
     abstract:
-      "A network model that enhances LiDAR semantic segmentation by utilizing normal vector information. A normal estimator exploits the intensity and reflection angles of LiDAR returns, and a Normal Local Feature Aggregation module integrates normal relations into the network to improve local feature extraction. On SemanticKITTI the architecture outperforms RandLA-Net and other baselines (mIoU 57.9%), with the largest gains on small, safety-critical classes such as bicycles, motorcycles, and pedestrians.",
+      "A network model that enhances LiDAR semantic segmentation by utilizing normal vector information. A normal estimator exploits the intensity and reflection angles of LiDAR returns, and a Normal Local Feature Aggregation module integrates normal relations into the network to improve local feature extraction. On SemanticKITTI the architecture outperforms RandLA-Net and other baselines (mIoU 57.9%), with the largest gains on small object classes such as bicycles, motorcycles, and pedestrians.",
     links: [
       { label: "Paper", url: "https://doi.org/10.1093/jcde/qwad102" },
     ],
@@ -264,35 +283,13 @@ const PUBS = [
 
   /* ================= In preparation (title-only by design) ================= */
   {
-    id: "panopolis-review",
-    category: "inprep",
-    theme: "image3d",
-    date: "2026-08-22",
-    year: 2026,
-    title: "PanOpolis: City-Scale Panorama-to-Panorama Place Recognition with Orientation for Free",
-    authors: "Donghyeok Min, Toan Manh Bui, Inyoung Oh, Junghyun Cho",
-    venue: "Under review",
-    badges: [{ kind: "status", text: "under review" }],
-  },
-  {
-    id: "reloc-prep",
-    category: "inprep",
-    theme: "image3d",
-    date: "2026-08-31",   // in-prep 정렬 키
-    year: 2026,
-    title: "HuMeter: Metric Scale Recovery for Frozen Monocular Maps",
-    authors: "Inyoung Oh, Donghyeok Min, Toan Manh Bui, Junghyun Cho",
-    venue: "Manuscript in preparation",
-    badges: [{ kind: "status", text: "in preparation" }],
-  },
-  {
     id: "dirstat-prep",
     category: "inprep",
     theme: "gdl",
     date: "2026-09-01",   // in-prep 정렬 키 (카드엔 연도만 표시)
     year: 2026,
-    title: "Sharp Feature Is All You Need",
-    authors: "Inyoung Oh, Toan Manh Bui, Donghyeok Min, Junghyun Cho",
+    title: "Sharp Feature Detection from Raw Coordinates: Geometry as Inductive Structure",
+    authors: "Inyoung Oh et al.",
     venue: "Manuscript in preparation",
     badges: [{ kind: "status", text: "in preparation" }],
   },

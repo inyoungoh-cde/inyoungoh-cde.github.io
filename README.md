@@ -6,7 +6,7 @@ Jekyll/Ruby/GitHub Actions 지식이 전혀 필요 없습니다.
 ## 폴더 구조
 
 ```
-index.html            홈 (연구 소개 · 연구 아크 3단 카드 · SFD-Net 루프 스트립 · Selected Pubs · News · 경력 · 학력 · 수상 · Open source)
+index.html            홈 (연구 소개 · 연구 방향 · SFD-Net 루프 스트립 · Selected Pubs · News · 경력 · 학력 · 수상 · Open source)
 publications.html     논문 전체 목록 (테마 필터 + 카테고리 섹션)
 404.html              잘못된 주소 접속 시 페이지
 favicon.svg           브라우저 탭 아이콘
@@ -31,7 +31,7 @@ assets/
 - `category` : `"international"` / `"inprep"` / `"domestic"` / `"patent"`
 - `theme` : `"geometry"` / `"gdl"` / `"image3d"` (필터 칩 분류)
 - `selected: true` : 홈의 Selected Publications에 노출 (4개 내외 유지 권장)
-- `date` : `"YYYY-MM-DD"` — 정렬 기준이므로 반드시 정확히
+- `date` : `"YYYY-MM-DD"` — 정렬 기준. 채택일을 모르면 사이트 갱신일을 사용하고 주석으로 표시
 - `authors` : 이름은 정확히 `Inyoung Oh`로 쓰면 자동으로 강조 표시됩니다
 - `badges` : `{ kind: "award", text: "🏆 Best Poster Award" }` 또는 `{ kind: "status", text: "accepted" }`
 - `thumb` : 썸네일 경로 (없으면 필드 자체를 생략)
@@ -65,12 +65,10 @@ PDF를 `assets/pdf/`에 넣고, `data.js`에서
   로컬에 보관한 `manifest.md` 참고
 - 캡션에 수치를 쓸 땐 논문 Table 1의 510모델 값만 사용
 
-### 7. 연구 아크 3단 카드 수정
-홈 상단의 POINT CLOUDS → IMAGES → FOUNDATION MODELS 카드는 `index.html` 안에
-**인라인 SVG**로 들어 있습니다(이미지 파일 아님). 다크모드 색이 자동 전환되도록
-CSS 변수(`var(--accent)` 등)를 쓰므로, 색을 직접 지정하지 마세요.
-- 캡션·라벨 수정: 해당 `<a class="media-card">` 블록의 텍스트만 고치면 됨
-- 그림 자체(좌표)를 바꾸려면 생성 스크립트가 필요하니 요청하세요
+### 7. 연구 방향 그림 수정
+현재 기존 연구 아크 그림은 제거되어 있습니다. 새 그림을 배치할 위치는 `index.html`의
+`RESEARCH ARC SLOT` 주석입니다. 기존 `.arc-strip` 스타일 및 반응형 레이아웃은 유지했습니다.
+새 그림을 만들 때 SVG, 실제 연구 결과 또는 명시적으로 표시한 개념도를 활용하고 모바일과 다크모드를 확인하세요.
 
 ### 8. 썸네일 이미지 추가
 - 가로 640px, WebP 형식 권장 (수십 KB 수준 유지)
@@ -92,3 +90,10 @@ CSS 변수(`var(--accent)` 등)를 쓰므로, 색을 직접 지정하지 마세�
   변수만 수정하면 사이트 전체에 반영됩니다.
 - 3인칭 소개문(bio)은 `data.js`의 `BIO` 상수와 `index.html`의 bio 섹션 두 곳에 있습니다.
   수정 시 두 곳을 함께 바꿔주세요.
+
+## 2026-12-02 갱신
+
+- RS는 비공개 유지 (`researchStatement: null`).
+- Google Scholar URL은 최신 출판순 파라미터 `view_op=list_works&sortby=pubdate`를 유지합니다.
+- WACV 채택 목록과 BMVC proceedings, SFD-Net 및 IJIG 서지 정보를 갱신했습니다.
+- 기존 연구 아크는 다음 디자인 작업까지 표시하지 않습니다.

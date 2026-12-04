@@ -63,10 +63,11 @@ assets/
   로컬에 보관한 `manifest.md` 참고
 - 캡션에 수치를 쓸 땐 논문 Table 1의 510모델 값만 사용
 
-### 7. 연구 방향 그림 수정
-현재 기존 연구 아크 그림은 제거되어 있습니다. 새 그림을 배치할 위치는 `index.html`의
-`RESEARCH ARC SLOT` 주석입니다. 기존 `.arc-strip` 스타일 및 반응형 레이아웃은 유지했습니다.
-새 그림을 만들 때 SVG, 실제 연구 결과 또는 명시적으로 표시한 개념도를 활용하고 모바일과 다크모드를 확인하세요.
+### 7. 연구 방향 그림 (Research Arc v2)
+- `index.html`의 `#research-arc` 안에 편집 가능한 인라인 SVG를 배치합니다. 색은 `assets/css/style.css`의 `--arc-*` 변수로 조정합니다.
+- 방의 렌더와 시뮬레이션 점군은 `assets/img/arc/*.webp`입니다. 실제 네트워크 복원 결과가 아닙니다.
+- Panel 2의 평면/원통은 해석적 도식, LGD 예시는 합성 점군에서 계산한 결과입니다. 부호 가정과 프로파일/개별점 구분을 유지하세요.
+- SVG 원본, 계산 스크립트, 변경 내역은 별도 `Research_Arc_v2_Source.zip`에 보관합니다. Research Highlights는 기존 논문 실험 영상만 사용합니다.
 
 ### 8. 썸네일 이미지 추가
 - 가로 640px, WebP 형식 권장 (수십 KB 수준 유지)
